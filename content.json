@@ -1,0 +1,123 @@
+{
+ "goals": "(1) name the matching parts of similar polygons; (2) prove triangles similar by AA, SAS or SSS.",
+ "notes": [],
+ "examples": [
+  {
+   "q": "Find $x$: $\\triangle ABC\\sim\\triangle DEF$, $AB=4$, $DE=10$, $BC=6$, $EF=x$.",
+   "steps": [
+    "Match the sides: $$\\frac{\\ka{DE}}{\\ka{AB}}=\\frac{\\kc{EF}}{\\kc{BC}}$$",
+    "Substitute: $$\\frac{\\ka{10}}{\\ka{4}}=\\frac{\\kc{x}}{\\kc{6}}$$",
+    "Cross-multiply: $4x=60$",
+    "So $\\kc{x=15}$. Check: $\\frac{10}{4}=\\frac{15}{6}$ ✓"
+   ]
+  },
+  {
+   "q": "Are two triangles similar if one has $40^\\circ, 75^\\circ$ and the other $75^\\circ, 65^\\circ$?",
+   "steps": [
+    "Angles add to $180^\\circ$.",
+    "First: $180-40-75=\\kb{65^\\circ}$",
+    "Both have $\\ka{75^\\circ}$ and $\\kb{65^\\circ}$.",
+    "Yes, similar by AA."
+   ]
+  },
+  {
+   "q": "Similar quadrilaterals have $k=3$. The small perimeter is $14$ cm. Find the large one.",
+   "steps": [
+    "Every side is multiplied by $\\kb{k=3}$.",
+    "So the sum of the sides is too.",
+    "$$P=\\kb{3}\\times\\ka{14}=42\\text{ cm}$$"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "$\\triangle ABC\\sim\\triangle DEF$. Which side matches $BC$?",
+   "opts": [
+    "$DE$",
+    "$EF$",
+    "$DF$"
+   ],
+   "ans": 1,
+   "why": "$B\\leftrightarrow E$ and $C\\leftrightarrow F$."
+  },
+  {
+   "q": "Are all rectangles similar?",
+   "opts": [
+    "No",
+    "Yes"
+   ],
+   "ans": 0,
+   "why": "Angles match, but side ratios can differ."
+  },
+  {
+   "q": "$ABCD\\sim EFGH$. Which angle equals $\\angle C$?",
+   "opts": [
+    "$\\angle E$",
+    "$\\angle F$",
+    "$\\angle G$"
+   ],
+   "ans": 2,
+   "why": "The third letters match."
+  },
+  {
+   "q": "Sides of a quadrilateral are $2,3,4,5$. A similar one has shortest side $6$. Its longest side?",
+   "opts": [
+    "$9$",
+    "$15$",
+    "$20$"
+   ],
+   "ans": 1,
+   "why": "$k=\\frac{6}{2}=3$, so $3\\times5=15$."
+  },
+  {
+   "q": "Angles $50^\\circ,60^\\circ$ and $60^\\circ,70^\\circ$. Similar?",
+   "opts": [
+    "No",
+    "Not enough information",
+    "Yes, by AA"
+   ],
+   "ans": 2,
+   "why": "The third angle of the first is $70^\\circ$."
+  },
+  {
+   "q": "Sides $3,4,5$ and $6,8,10$. Which shows similarity?",
+   "opts": [
+    "AA",
+    "SSS",
+    "Neither"
+   ],
+   "ans": 1,
+   "why": "$\\frac{6}{3}=\\frac{8}{4}=\\frac{10}{5}$"
+  },
+  {
+   "q": "<svg viewBox=\"0 0 300 100\"><path class=\"la\" d=\"M20 80h60v-30Z\"/><path class=\"lb\" d=\"M130 80h150v-75Z\"/><text x=\"50\" y=\"94\">4</text><text x=\"92\" y=\"66\">2</text><text x=\"205\" y=\"94\">10</text><text x=\"291\" y=\"45\">x</text></svg>The triangles are similar. Find $x$.",
+   "opts": [
+    "$5$",
+    "$8$",
+    "$20$"
+   ],
+   "ans": 0,
+   "why": "$\\frac{10}{4}=\\frac{x}{2}$, so $x=5$."
+  },
+  {
+   "q": "$AB=4$, $AC=6$, $DE=8$, $DF=12$ and $\\angle A=\\angle D$. Why are the triangles similar?",
+   "opts": [
+    "AA",
+    "SAS",
+    "SSS"
+   ],
+   "ans": 1,
+   "why": "Two sides are proportional and the included angles are equal."
+  },
+  {
+   "q": "A $1.5$ m student casts a $2$ m shadow. A tree casts an $8$ m shadow at the same time. How tall is the tree?",
+   "opts": [
+    "$6$ m",
+    "$7.5$ m",
+    "$10.7$ m"
+   ],
+   "ans": 0,
+   "why": "$\\frac{h}{1.5}=\\frac{8}{2}$, so $h=6$ m."
+  }
+ ]
+}

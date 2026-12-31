@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PALMS Editor</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css"><script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<style>body{font:16px/1.5 system-ui,sans-serif;max-width:34rem;margin:auto;padding:16px}input,textarea,select,button{font:inherit;width:100%;box-sizing:border-box;padding:10px;margin:4px 0}textarea{min-height:80px}fieldset{margin:12px 0}#msg{position:sticky;bottom:0;background:#ffe27a;color:#000;padding:8px}</style></head><body>
+<h1>PALMS Editor</h1>
+<label>Repository (username/name)<input id="repo"></label><label>Branch<input id="br" value="main"></label><label>GitHub access key<input id="tok" type="password"></label>
+<button id="load">Load lessons</button>
+<div id="app" hidden><label>Week 1 goals<textarea id="goals"></textarea></label>
+<h2>Notes and files</h2><div id="notes"></div><button data-add="notes">Add note or file</button>
+<h2>Examples</h2><div id="examples"></div><button data-add="examples">Add example</button>
+<h2>Quiz</h2><div id="quiz"></div><button data-add="quiz">Add question</button>
+<h2>Week 1 video (MP4)</h2><input id="video" type="file" accept="video/mp4">
+<button id="pv">Preview text and math</button><div id="out"></div><button id="pub"><b>Publish</b></button></div>
+<p id="msg" role="status">Write math between $ signs, e.g. $\frac{DE}{AB}=2$</p>
+<script>
+const $=i=>document.getElementById(i);let D,sha;
+for(const k of['repo','br','tok'])try{$(k).value=localStorage.getItem('palms-'+k)||$(k).value}catch(e){}
+const say=t=>$('msg').textContent=t;
+async function api(path,body){const u=`https://api.github.com/repos/${$('repo').value.trim()}/contents/${path}`,h={Authorization:'Bearer '+$('tok').value.trim(),Accept:'application/vnd.github+json'};
+const r=await fetch(body?u:u+'?ref='+$('br').value,body?{method:'PUT',headers:h,body:JSON.stringify({...body,branch:$('br').value})}:{headers:h,cache:'no-store'});
+if(!r.ok){const e=new Error(r.status+' '+(await r.json()).message);e.status=r.status;throw e}return r.json()}
+const b64=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.onerror=no;r.readAsDataURL(f)});
+const F={notes:[['page','Page number (1 to 8)'],['text','Note'],['file','Current file']],examples:[['q','Problem'],['steps','Steps (one per line)']],quiz:[['q','Question'],['opts','Choices (one per line)'],['ans','Correct choice number'],['why','Explanation']]};
+function draw(){$('goals').value=D.goals;for(const k in F){$(k).innerHTML='';D[k].forEach((x,i)=>{const s=document.createElement('fieldset');s.innerHTML=`<legend>${i+1}</legend>`;
+for(const[p,l]of F[k]){const lab=document.createElement('label'),t=document.createElement('textarea');t.value=p==='ans'?x.ans+1:Array.isArray(x[p])?x[p].join('\n'):x[p]??'';
+t.oninput=()=>x[p]=p==='opts'||p==='steps'?t.value.split('\n'):p==='ans'?t.value-1:p==='page'?+t.value:t.value;lab.append(l,t);s.append(lab)}
+if(k==='notes'){const f=document.createElement('input');f.type='file';f.accept='image/*,.pdf';f.onchange=()=>x.up=f.files[0];s.append(f)}
+const d=document.createElement('button');d.textContent='Delete';d.onclick=()=>{if(d.dataset.ok){D[k].splice(i,1);draw()}else{d.dataset.ok=1;d.textContent='Tap again to delete'}};s.append(d);$(k).append(s)})}}
+document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{const k=b.dataset.add;D[k].push({notes:{page:1,text:'',file:''},examples:{q:'',steps:['']},quiz:{q:'',opts:['',''],ans:0,why:''}}[k]);draw()});
+$('goals').oninput=()=>D.goals=$('goals').value;
+$('load').onclick=async()=>{try{say('Loading…');const r=await api('content.json');sha=r.sha;D=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(r.content.replace(/\n/g,'')),c=>c.charCodeAt(0))));
+for(const k of['repo','br','tok'])try{localStorage.setItem('palms-'+k,$(k).value)}catch(e){}draw();$('app').hidden=false;say('Loaded.')}catch(e){say('Could not load: '+e.message)}};
+$('pv').onclick=()=>{const md=t=>String(t).replace(/</g,'&lt;').replace(/\$\$?([^$]+)\$\$?/g,(m,x)=>window.katex?katex.renderToString(x,{throwOnError:false,macros:{'\\ka':'#1','\\kb':'#1','\\kc':'#1','\\kd':'#1'}}):m);
+$('out').innerHTML=[D.goals,...D.notes.map(n=>n.text),...D.examples.map(x=>[x.q,...x.steps].join('<br>').replace(/<br>/g,'\n')),...D.quiz.map(x=>[x.q,...x.opts,x.why].join('\n'))].map(t=>`<p style="white-space:pre-wrap">${md(t)}</p>`).join('<hr>')};
+async function upload(path,file){if(file.size>20e6)throw new Error(file.name+' is over 20 MB');let old;try{old=(await api(path)).sha}catch(e){if(e.status!==404)throw e}await api(path,{message:'Upload '+path,content:await b64(file),sha:old})}
+$('pub').onclick=async()=>{const bad=D.quiz.findIndex(q=>{q.opts=q.opts.filter(o=>o.trim());return q.opts.length<2||!(q.ans>=0&&q.ans<q.opts.length)});
+if(bad>=0)return say(`Quiz ${bad+1}: give at least 2 choices and a valid correct number.`);$('pub').disabled=true;
+try{say('Publishing…');D.examples.forEach(x=>x.steps=x.steps.filter(t=>t.trim()));
+for(const n of D.notes)if(n.up){const p='files/'+Date.now()+'-'+n.up.name.replace(/[^\w.-]/g,'_');await upload(p,n.up);n.file=p;delete n.up}
+const v=$('video').files[0];if(v)await upload('week1.mp4',v);
+const text=new Blob([JSON.stringify(D,null,1)]);const r=await api('content.json',{message:'Update lessons',content:await b64(text),sha});sha=r.content.sha;draw();say('Published. Students see it in a few minutes.')}
+catch(e){say('Not published: '+e.message)}$('pub').disabled=false};
+</script></body></html>
