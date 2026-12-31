@@ -1,6 +1,12 @@
 {
  "goals": "(1) name the matching parts of similar polygons; (2) prove triangles similar by AA, SAS or SSS.",
- "notes": [],
+ "notes": [
+  {
+   "page": 1,
+   "text": "missknsiya",
+   "file": ""
+  }
+ ],
  "examples": [
   {
    "q": "Find $x$: $\\triangle ABC\\sim\\triangle DEF$, $AB=4$, $DE=10$, $BC=6$, $EF=x$.",
