@@ -1,0 +1,267 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PALMS Math 9</title>
+<meta name="claude:search" content="A chalkboard-style Grade 9 mathematics lesson preview on similar triangles. Students follow a map, predict whether shapes are similar, resize a triangle, and switch themes.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" integrity="sha384-5TcZemv2l/9On385z///+d7MSYlvIEw9FuZTIdZ14vJLqWphw7e7ZPuOiCHJcFCP" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js" integrity="sha384-cMkvdD8LoxVzGF/RPUKAcvmm49FQ0oxwDF3BGKtDXcEc+T1b2N+teh/OJfpU0jr6" crossorigin="anonymous"></script>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#173a30;--ink:#f4f6ee;--line:#f4f6ee;--a:#8fd3ff;--b:#ffd166;--c:#ffa6c9;color-scheme:dark}
+:root[data-t=white]{--bg:#ffffff;--ink:#17202a;--line:#17202a;--a:#0757b8;--b:#a13d00;--c:#77218f;color-scheme:light}
+:root[data-t=blue]{--bg:#103a75;--ink:#fff;--line:#fff;--a:#8ff0ff;--b:#ffe27a;--c:#ffb3e1}
+:root[data-t=graph]{--bg:#f6faf3;--ink:#14301f;--line:#176b3a;--a:#0757b8;--b:#a13d00;--c:#77218f;color-scheme:light}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 'Atkinson Hyperlegible',system-ui,sans-serif}
+:root[data-t=graph] body{background-image:linear-gradient(#cfe3cf 1px,transparent 1px),linear-gradient(90deg,#cfe3cf 1px,transparent 1px);background-size:24px 24px}
+main{max-width:34rem;margin:auto;padding:16px}
+h1,h2{font-family:'Patrick Hand',cursive;font-weight:400;line-height:1.15;margin:8px 0}h1{font-size:2.2rem}h2{font-size:1.8rem}
+.card{border:3px solid var(--line);border-radius:14px;padding:16px;margin:14px 0;background:var(--bg)}
+button{font:inherit;font-weight:700;min-height:48px;padding:8px 16px;border:3px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);cursor:pointer}
+button[aria-pressed=true],.go{background:var(--ink);color:var(--bg)}button:disabled{cursor:default}.opts button.right{border-color:var(--d);border-width:6px}.opts button.wrong{border-style:dashed;opacity:.7}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+svg{display:block;width:100%;height:auto}svg text{fill:var(--ink);font:700 15px 'Atkinson Hyperlegible',sans-serif;text-anchor:middle;dominant-baseline:middle}
+input[type=range]{width:100%;height:44px;accent-color:var(--b)}
+.opts button{display:block;width:100%;margin:8px 0;text-align:left}.slot{border:3px dashed var(--line);border-radius:12px;padding:32px 12px;text-align:center}video{width:100%}#three canvas{max-width:100%;touch-action:pan-y}label{display:block;min-height:40px}
+.la,.lb,.lc,.ld{fill:none;stroke:var(--a);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.lb{stroke:var(--b)}.lc{stroke:var(--c)}.ld{stroke:var(--d)}
+.ta,.ta *{color:var(--a)}.tb,.tb *{color:var(--b)}.tc,.tc *{color:var(--c)}.td,.td *{color:var(--d)}
+:root{--d:#9df0a8}:root[data-t=white],:root[data-t=graph]{--d:#146c2e}
+.hit{stroke:transparent;stroke-width:24;fill:transparent}g[data-k]{cursor:pointer}g.on line:not(.hit){stroke-width:11}.pt{fill:var(--ink)}g.on .pt{r:11px}
+.info{border:3px dashed var(--line);border-radius:12px;padding:10px 12px;margin:8px 0}.math{display:block;overflow-x:auto;overflow-y:hidden}.katex-display{margin:.4em 0}summary{min-height:44px;font-weight:700;cursor:pointer}
+.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:inline-block}
+a{color:inherit}#side a,#dock a,.tile{display:flex;gap:10px;align-items:center;min-height:48px;padding:8px 12px;text-decoration:none;border:3px solid transparent;border-radius:12px}
+#side a[aria-current],#dock a[aria-current]{background:var(--ink);color:var(--bg)}.tile{border-color:var(--line);margin:10px 0;font-weight:700}
+.top{display:flex;gap:8px;align-items:center}.top input{flex:1;min-width:0;min-height:48px;font:inherit;color:inherit;background:var(--bg);border:3px solid var(--line);border-radius:12px;padding:8px 12px}
+#side{position:fixed;z-index:20;inset:0 auto 0 0;width:240px;overflow:auto;background:var(--bg);border-right:3px solid var(--line);padding:calc(12px + env(safe-area-inset-top,0px)) 10px 12px;display:none}#side.open{display:block}
+#dock{position:fixed;z-index:10;inset:auto 0 0 0;display:grid;grid-template-columns:repeat(4,1fr);background:var(--bg);border-top:3px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}#dock a{flex-direction:column;gap:2px;justify-content:center;font-size:13px;padding:4px;border-radius:0}
+main{padding-bottom:96px}html[data-size=big] main{zoom:1.18}html[data-calm] *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(min-width:900px){body{padding-left:240px}#side{display:block}#dock,#menu{display:none!important}main{max-width:52rem;padding-bottom:24px}#lesson{max-width:34rem;margin:auto}#v-home>svg{max-width:34rem;margin:auto}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}}
+body.study #q,body.study #dock{display:none!important}body.study main{padding-bottom:16px}
+#ljump{min-height:48px;width:100%;font:inherit;color:inherit;background:var(--bg);border:3px solid var(--line);border-radius:12px}#steps,#lsteps{position:sticky;bottom:0;z-index:5;background:var(--bg);padding:8px 0}#jump,#look{min-height:48px;max-width:100%;font:inherit;color:inherit;background:var(--bg);border:3px solid var(--line);border-radius:12px;padding:6px}#bar{width:100%;height:10px;accent-color:var(--b)}
+</style></head><body><nav id="side" aria-label="Main"><b>PALMS</b><a href="#map" data-v="home"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg><span>Home</span></a><a href="#courses" data-v="courses"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 012-2h13v15H6a2 2 0 00-2 2zM4 20a2 2 0 002 2h13"/></svg><span>My Courses</span></a><a href="#resources" data-v="resources"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg><span>Resources</span></a><a href="#progress" data-v="progress"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>My Progress</span></a><a href="#settings" data-v="settings"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M6 14v6"/></svg><span>Settings</span></a></nav><nav id="dock" aria-label="Quick"><a href="#map" data-v="home"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg><span>Home</span></a><a href="#courses" data-v="courses"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 012-2h13v15H6a2 2 0 00-2 2zM4 20a2 2 0 002 2h13"/></svg><span>My Courses</span></a><a href="#resources" data-v="resources"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg><span>Resources</span></a><a href="#progress" data-v="progress"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>My Progress</span></a></nav><main><div class="top"><button id="menu" aria-label="Menu" aria-expanded="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><input id="q" type="search" placeholder="Search lessons and files" aria-label="Search lessons and files"></div>
+<div id="home"><section id="v-home">
+<h1>Welcome to PALMS</h1><div id="cont"></div><h2>Available courses</h2><div id="homec"></div><a hidden href="#course"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h8M8 3v8M15 7h6M5 15l6 6M11 15l-6 6M15 16h6M15 20h6"/></svg>Grade 9 Mathematics, Term 3</a><a class="tile" href="#resources"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>Learning resources</a>
+<svg viewBox="0 0 340 300" role="img" aria-label="Map from where you are to measuring tall things by their shadows">
+<path d="M45 265C150 270 40 165 170 155S230 80 280 70" fill="none" stroke="var(--line)" stroke-width="4" stroke-dasharray="4 12" stroke-linecap="round"/>
+<circle cx="45" cy="265" r="11" fill="var(--b)"/><text x="115" y="285">You are here</text>
+<circle cx="170" cy="155" r="11" fill="var(--a)"/><text x="225" y="170">Week 1</text>
+<path d="M280 70V15l30 10-30 10" fill="none" stroke="var(--c)" stroke-width="4"/>
+<text x="150" y="35">Where you’re headed:</text><text x="150" y="56">measure giants by shadow</text>
+</svg>
+<button class="go" style="width:100%" data-go="1">Week 1: Same shape, different size</button>
+<p>Weeks 2 to 10 are still being drawn. The chalk is working overtime.</p></section>
+<section id="v-courses" hidden><h1>My Courses</h1><div id="cat"></div></section>
+<section id="v-sub" hidden></section>
+<section id="v-item" hidden></section>
+<section id="v-course" hidden><h1>Mathematics</h1><p>Grade 9, Term 3</p><h2>Learning objectives</h2><p id="obj"></p><h2>Week 1: Same shape, different size</h2><div id="mods" class="grid"></div><div id="more"></div><a class="tile" href="#resources"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>Supporting resources</a></section>
+<section id="v-resources" hidden><h1>Learning Resources</h1><div class="row" id="types"></div><div id="res"></div></section>
+<section id="v-progress" hidden><h1>My Progress</h1><p>Saved on this device only.</p><div id="prog"></div></section>
+<section id="v-settings" hidden><h1>Settings</h1><h2>Theme</h2><div class="row"><button data-th="chalk">Chalkboard</button><button data-th="white">Whiteboard</button><button data-th="blue">Blueprint</button><button data-th="graph">Graph paper</button></div><h2>Reading</h2><div class="row"><button id="big">Larger text</button><button id="calm">Reduce motion</button></div></section>
+</div>
+
+<div id="lesson" hidden><div class="row"><a class="tile" href="#course"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 012-2h13v15H6a2 2 0 00-2 2zM4 20a2 2 0 002 2h13"/></svg>Course</a><button id="bm"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg> Bookmark</button></div><p id="count" aria-live="polite"></p><progress id="bar" max="8" aria-label="Screen position"></progress><div class="row"><select id="jump" aria-label="Go to screen"></select><select id="look" aria-label="Theme"><option value="chalk">Chalkboard</option><option value="white">Whiteboard</option><option value="blue">Blueprint</option><option value="graph">Graph paper</option></select></div>
+<div class="card" data-p="1" hidden><h2>Same shape, or impostor?</h2><p><b>Goals:</b> <span id="goals">(1) name the matching parts of similar polygons; (2) prove triangles similar by AA, SAS or SSS.</span></p>
+<svg viewBox="0 0 340 120"><path class="la" d="M30 20h60v60H30Z"/><path class="lb" d="M150 20h140v60H150Z"/><text x="60" y="100">60 by 60</text><text x="220" y="100">140 by 60</text></svg>
+<div class="row"><button data-ans="1">Similar</button><button data-ans="0">Impostor</button></div><p id="fb" aria-live="polite"></p></div>
+
+<div class="card" data-p="2" hidden><h2>Find the partners</h2><p><b>Tap any side or corner.</b> Its partner lights up.</p><svg id="poly" viewBox="0 0 340 190"></svg><div class="info" id="ip" aria-live="polite">Tap a part to unlock it.</div>
+<details><summary>What makes polygons similar?</summary><p>Both must be true: $\angle A=\angle E,\ \angle B=\angle F,\ \angle C=\angle G,\ \angle D=\angle H$, and</p><p>$$\ka{\frac{EF}{AB}}=\kb{\frac{FG}{BC}}=\kc{\frac{GH}{CD}}=\kd{\frac{HE}{DA}}$$</p></details></div>
+
+<div class="card" data-p="3" hidden><h2>Watch it grow</h2><div class="slot" id="slot">Video coming soon.</div><video id="vid" src="week1.mp4" controls playsinline preload="metadata" hidden></video>
+<h2>Scale factor</h2><p>Slide to see the multiplier $k$.</p><label>$k$<input id="sk" type="range" min="0.5" max="3" step="0.5" value="2"></label><svg id="sf" viewBox="0 0 340 150"></svg><p id="sm"></p>
+<details><summary>What if k = 1? Less than 1?</summary><p>$k>1$ enlarges, $0<k<1$ shrinks, and $k=1$ gives a congruent copy.</p></details></div>
+
+<div class="card" data-p="4" hidden><h2>Stretch, turn, flip</h2><p><b>Move DEF, then tap any side or corner.</b></p><svg id="t3" viewBox="0 0 340 430"></svg><div class="info" id="i3" aria-live="polite">Tap a part to unlock it.</div><label>Size<input id="k" type="range" min="0.75" max="1.5" step="0.25" value="1.25"></label><label>Turn<input id="r" type="range" min="0" max="360" step="15" value="0"></label><button id="flip" aria-pressed="false">Flip</button><p id="m3"></p></div>
+
+<div class="card" data-p="5" hidden><h2>Three shortcuts</h2><div class="row"><button data-m="AA">AA</button><button data-m="SAS">SAS</button><button data-m="SSS">SSS</button></div><p id="rule"></p><svg id="t4" viewBox="0 0 340 430"></svg><div class="info" id="i4" aria-live="polite">Tap a part to unlock it.</div><button id="trap" aria-pressed="false">Show the trap</button><p id="m4" aria-live="polite"></p>
+<h2>A line inside a triangle</h2><p>$DE\parallel BC$. Slide it, then tap a part.</p><label>Position of DE<input id="pt" type="range" min="0.25" max="0.75" step="0.25" value="0.5"></label><svg id="par" viewBox="0 -12 340 242"></svg><div class="info" id="ir" aria-live="polite">Tap a part to unlock it.</div><p id="pm"></p></div>
+
+<div class="card" data-p="6" hidden><h2>3D lab: tap to investigate</h2><p><b>Tap a colored edge or a dot.</b> Drag to turn. The buttons below do the same.</p>
+<div class="row"><button data-s="lamp">Flashlight</button><button data-s="sun">Shadow detective</button></div><p id="mission"></p><button id="load" class="go">Open the 3D model</button><div id="three"></div>
+<div id="ctl" hidden><div class="info" id="i6" aria-live="polite">Tap a part to unlock it.</div><div class="row" id="parts"></div><label><span id="sl"></span><input id="ht" type="range"></label><p id="sh"></p></div></div>
+
+<div class="card" data-p="7" hidden><h2>Solve it with me</h2><p>Think first, then reveal one step at a time.</p><div id="ex"></div></div>
+
+<div class="card" data-p="8" hidden><h2>Boss level</h2><p>Practice only, nothing is saved.</p><div id="quiz"></div><p id="score" aria-live="polite"></p><button id="again">Try again</button></div>
+<div class="row" id="steps"><button id="back">Back</button><button id="next" class="go">Next</button></div></div></main>
+<script>
+const $=i=>document.getElementById(i),all=s=>[...document.querySelectorAll(s)],f=x=>+x.toFixed(2);
+const macros={'\\ka':'\\htmlClass{ta}{#1}','\\kb':'\\htmlClass{tb}{#1}','\\kc':'\\htmlClass{tc}{#1}','\\kd':'\\htmlClass{td}{#1}'};
+function tex(t,block){if(window.katex)return katex.renderToString(t,{displayMode:block,throwOnError:false,trust:c=>c.command==='\\htmlClass',strict:false,macros:{...macros}});
+t=t.replace(/\\(ka|kb|kc|kd|text)/g,'').replace(/\\ne(?![a-z])/g,'≠').replace(/\^\\circ/g,'°').replace(/\\leftrightarrow/g,'↔').replace(/\\times/g,'×').replace(/\\parallel/g,'∥').replace(/\\approx/g,'≈');while(/\{\{([^{}]*)\}\}/.test(t))t=t.replace(/\{\{([^{}]*)\}\}/g,'{$1}');
+return t.replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g,'$1/$2').replace(/\\(ka|kb|kc|kd)/g,'').replace(/\\angle/g,'∠').replace(/\\triangle/g,'△').replace(/\\sim/g,'~').replace(/\\[a-z]+|[{}\\]/g,' ')}
+const md=s=>s.replace(/\$\$([^$]+)\$\$/g,(m,t)=>`<span class="math">${tex(t,true)}</span>`).replace(/\$([^$]+)\$/g,(m,t)=>tex(t,false));
+/* teacher text: math is set aside, then only simple tags survive */
+const TAGS=['b','i','em','strong','br','p','sup','sub','svg','path','text','line','circle'],ATTRS=['viewBox','class','d','x','y','x1','y1','x2','y2','cx','cy','r'];
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function safe(s){const math=[];const t=String(s??'').replace(/\u0000/g,'').replace(/\$\$([^$]+)\$\$|\$([^$]+)\$/g,(m,a,b)=>{const out=tex(a||b,!!a),h=window.katex?out:esc(out);math.push(a?`<span class="math">${h}</span>`:h);return`\u0001${math.length-1}\u0001`});
+const d=new DOMParser().parseFromString(t,'text/html').body;d.querySelectorAll('*').forEach(e=>{if(!TAGS.includes(e.localName))return e.remove();[...e.attributes].forEach(a=>{if(!ATTRS.includes(a.name)||a.value.includes('\u0001'))e.removeAttribute(a.name)})});
+return d.innerHTML.replace(/\u0001(\d+)\u0001/g,(m,i)=>math[i]??'')}
+const put=(id,s)=>$(id).innerHTML=md(s);
+all('#lesson p,#lesson label,#lesson summary').forEach(e=>{if(e.innerHTML.includes('$'))e.innerHTML=md(e.innerHTML)});
+const K=['\\ka','\\kb','\\kc','\\kd'],C=['a','b','c','d'],kk=(i,t)=>`${K[i]}{${t}}`;
+function theme(t){document.documentElement.dataset.t=t;all('[data-th]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.th===t));try{localStorage.setItem('palms-theme',t)}catch(e){}}
+let saved='chalk';try{saved=localStorage.getItem('palms-theme')||saved}catch(e){}theme(saved);
+all('[data-th]').forEach(b=>b.addEventListener('click',()=>theme(b.dataset.th)));
+const PAGES=8,now=()=>+(location.hash.split('-')[1]||0);
+function route(){const m=location.hash.match(/^#week1-([1-8])$/),n=m?+m[1]:0;$('home').hidden=!!n;$('lesson').hidden=!n;all('[data-p]').forEach(c=>c.hidden=+c.dataset.p!==n);$('count').textContent=`Week 1, page ${n} of ${PAGES}  ${'●'.repeat(n)}${'○'.repeat(PAGES-n)}`;$('next').textContent=n===PAGES?'Back to map':'Next';scrollTo(0,0)}
+all('[data-go]').forEach(b=>b.onclick=()=>location.hash='week1-1');
+$('back').onclick=()=>location.hash=now()>1?'week1-'+(now()-1):'course';
+$('next').onclick=()=>location.hash=now()<PAGES?'week1-'+(now()+1):'course';
+addEventListener('hashchange',route);route();
+all('[data-ans]').forEach(b=>b.onclick=()=>put('fb',(b.dataset.ans==='0'?'Caught it! ':'The rectangle fooled you. ')+'All angles are $90^\\circ$, but $\\frac{140}{60}\\ne\\frac{60}{60}$. Not similar.'));
+$('vid').onloadedmetadata=()=>{$('vid').hidden=false;$('slot').hidden=true};if($('vid').readyState)$('vid').onloadedmetadata();
+
+/* tappable figure parts */
+const seg=(p,q,i,key)=>`<g data-k="${key}" tabindex="0" role="button" aria-label="${({ab:'side AB',ac:'side AC',bc:'side BC',de:'segment DE'})[key]||'side '+(i+1)}"><line class="l${C[i]}" x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}"/><line class="hit" x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}"/></g>`;
+const dot=(p,key,name,dx,dy)=>`<g data-k="${key}" tabindex="0" role="button" aria-label="corner ${name}"><circle class="pt" cx="${p[0]}" cy="${p[1]}" r="6"/><circle class="hit" cx="${p[0]}" cy="${p[1]}" r="17"/><text x="${p[0]+dx}" y="${p[1]+dy}">${name}</text></g>`;
+function tappable(id,info,explain){const s=$(id);const go=e=>{const g=e.target.closest('[data-k]');if(!g)return;const k=g.dataset.k;s.querySelectorAll('[data-k]').forEach(x=>x.classList.toggle('on',x.dataset.k===k));put(info,explain(k))};s.onclick=go;s.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go(e)}}}
+
+/* polygons */
+{const Q=[[0,0],[7,0],[4,4],[0,4]],place=(s,x,y)=>Q.map(q=>[x+q[0]*s,y-q[1]*s]);const U=place(14,20,150),V=place(21,165,160);
+const draw=(P,n)=>P.map((p,i)=>seg(p,P[(i+1)%4],i,'s'+i)).join('')+P.map((p,i)=>dot(p,'v'+i,n[i],i===0||i===3?-12:12,i<2?16:-14)).join('');
+$('poly').innerHTML=draw(U,'ABCD')+draw(V,'EFGH');
+const S=[['AB','EF',7],['BC','FG',5],['CD','GH',4],['DA','HE',4]],ang=[90,53,127,90];
+tappable('poly','ip',k=>{const i=+k[1];if(k[0]==='s'){const [a,b,l]=S[i];return`<b>Corresponding sides</b> $${kk(i,a)}\\leftrightarrow ${kk(i,b)}$<br>$$\\frac{${kk(i,b+'='+l*1.5)}}{${kk(i,a+'='+l)}}=\\frac{3}{2}$$ Every pair gives the same ratio.`}
+return`<b>Corresponding angles</b><br>$\\angle ${'ABCD'[i]}=\\angle ${'EFGH'[i]}=${ang[i]}^\\circ$<br>Similar figures keep every angle.`})}
+
+/* scale factor */
+function sf(){const k=+$('sk').value,t=(x,u,c)=>`<path class="l${c}" d="M${x} 130h${28*u}v${-21*u}Z"/>`;$('sf').innerHTML=t(20,1,'a')+t(90,k,'b')+`<text x="34" y="143">ABC</text><text x="${90+14*k}" y="143">DEF</text>`;
+put('sm',`$$k=\\frac{\\kb{DE}}{\\ka{AB}}=\\frac{\\kb{${4*k}}}{\\ka{4}}=${k}$$ Sides $\\kb{${4*k}, ${3*k}, ${5*k}}$. Perimeter $\\kb{${12*k}}$ is also $${k}\\times\\ka{12}$.`)}$('sk').oninput=sf;sf();
+
+/* triangles */
+const P=[[0,0],[6,0],[2.25,3.307]],S=[[0,1],[0,2],[1,2]],A=[56,41,83],len=(p,i,j)=>Math.hypot(p[i][0]-p[j][0],p[i][1]-p[j][1]);
+function tri(p,s,cy,turn,fl,N,deg,sides){const g=[0,1].map(d=>(p[0][d]+p[1][d]+p[2][d])/3);
+const V=p.map(q=>{const x=(q[0]-g[0])*(fl?-1:1)*22*s,y=(q[1]-g[1])*22*s;return[170+x*Math.cos(turn)-y*Math.sin(turn),cy-x*Math.sin(turn)-y*Math.cos(turn)]});
+const m=[0,1].map(d=>(V[0][d]+V[1][d]+V[2][d])/3),out=(q,r)=>{const x=q[0]-m[0],y=q[1]-m[1],h=Math.hypot(x,y);return[x/h*r,y/h*r]};
+return S.map(([i,j],n)=>{const mid=[(V[i][0]+V[j][0])/2,(V[i][1]+V[j][1])/2],o=out(mid,19);return seg(V[i],V[j],n,'s'+n)+(sides.includes(n)?`<text x="${mid[0]+o[0]}" y="${mid[1]+o[1]}">${f(len(p,i,j)*s)}</text>`:'')}).join('')+
+V.map((v,i)=>dot(v,'v'+i,N[i],...out(v,17))+(deg[i]?`<text x="${v[0]+(m[0]-v[0])*.36}" y="${v[1]+(m[1]-v[1])*.36}">${deg[i]}°</text>`:'')).join('')}
+const NS=[['AB','DE'],['AC','DF'],['BC','EF']],ratio=(U,k,n)=>{const [i,j]=S[n],a=f(len(P,i,j)),d=f(len(U,i,j)*k);return`$$\\frac{${kk(n,NS[n][1])}}{${kk(n,NS[n][0])}}=\\frac{${kk(n,d)}}{${kk(n,a)}}\\approx ${f(d/a)}$$`};
+function explain(key,U,D,k){const i=+key[1];if(key[0]==='s')return`<b>Corresponding sides</b> $${kk(i,NS[i][0])}\\leftrightarrow ${kk(i,NS[i][1])}$${ratio(U,k,i)}They lie opposite $\\angle ${'CBA'[i]}$ and $\\angle ${'FED'[i]}$.`;
+return`<b>Corresponding angles</b><br>$\\angle ${'ABC'[i]}=${A[i]}^\\circ,\\ \\angle ${'DEF'[i]}=${D[i]}^\\circ$ ${A[i]===D[i]?'✓ equal':'✗ not equal'}<br>Opposite side: $${kk(2-i,NS[2-i][0])}$. It is the <b>included angle</b> of the two sides that meet here.`}
+const on=id=>$(id).getAttribute('aria-pressed')==='true',flipIt=id=>$(id).setAttribute('aria-pressed',!on(id));
+function d3(){const k=+$('k').value;$('t3').innerHTML=tri(P,1,100,0,false,'ABC',A,[0,1,2])+tri(P,k,295,$('r').value*Math.PI/180,on('flip'),'DEF',A,[0,1,2]);put('m3',[0,1,2].map(n=>ratio(P,k,n)).join('')+'<b>Still similar.</b>');put('i3','Tap a part to unlock it.')}
+$('k').oninput=$('r').oninput=d3;$('flip').onclick=()=>{flipIt('flip');d3()};d3();tappable('t3','i3',k=>explain(k,P,A,+$('k').value));
+const M={AA:{rule:'Two pairs of equal angles are enough.',U:[[0,0],[6,0],[3.23,4.79]],deg:[56,60,64],show:[1,1,0],sides:[],why:'$\\angle B=41^\\circ$ but $\\angle E=60^\\circ$.'},
+SAS:{rule:'Two proportional sides and the equal angle between them.',U:[[0,0],[6,0],[.695,3.939]],deg:[80,37,63],show:[1,0,0],sides:[0,1],why:'The sides match, but the angle between them is $56^\\circ$ versus $80^\\circ$.'},
+SSS:{rule:'All three pairs of sides are proportional.',U:[[0,0],[6,0],[.25,3.992]],deg:[86,35,59],show:[0,0,0],sides:[0,1,2],why:'Two ratios match, but the third does not.'}};
+let mode='AA';const cur=()=>on('trap')?[M[mode].U,M[mode].deg]:[P,A];
+function d4(){const c=M[mode],[U,D]=cur(),vis=a=>a.map((v,i)=>c.show[i]?v:0);all('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode));$('rule').textContent=c.rule;
+$('t4').innerHTML=tri(P,1,100,0,false,'ABC',vis(A),c.sides)+tri(U,1.25,295,0,false,'DEF',vis(D),c.sides);
+const ang=i=>`$${kk(2-i,`\\angle ${'ABC'[i]}=${A[i]}^\\circ`)},\\ ${kk(2-i,`\\angle ${'DEF'[i]}=${D[i]}^\\circ`)}$<br>`;
+put('m4',(mode==='AA'?ang(0)+ang(1):c.sides.map(n=>ratio(U,1.25,n)).join('')+(mode==='SAS'?ang(0):''))+`<b>${on('trap')?'Impostor! '+c.why:'Similar by '+mode+'.'}</b>`);put('i4','Tap a part to unlock it.')}
+all('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;$('trap').setAttribute('aria-pressed',false);d4()});$('trap').onclick=()=>{flipIt('trap');d4()};d4();tappable('t4','i4',k=>explain(k,...cur(),1.25));
+
+/* parallel line */
+function par(){const t=+$('pt').value,a=[120,20],b=[20,200],c=[320,200],mix=(p,q)=>[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t],d=mix(a,b),e=mix(a,c);
+$('par').innerHTML=seg(a,b,0,'ab')+seg(a,c,1,'ac')+seg(b,c,2,'bc')+seg(d,e,2,'de')+dot(a,'A','A',0,-18)+dot(b,'B','B',-10,18)+dot(c,'C','C',10,18)+dot(d,'D','D',-18,0)+dot(e,'E','E',18,0);
+put('pm',`$$\\frac{\\ka{AD}}{\\ka{AB}}=\\frac{\\kb{AE}}{\\kb{AC}}=\\frac{\\kc{DE}}{\\kc{BC}}=${t}$$`);put('ir','Tap a part to unlock it.')}
+$('pt').oninput=par;par();
+tappable('par','ir',k=>({de:'$\\kc{DE}\\parallel \\kc{BC}$. This creates $\\triangle ADE$ inside $\\triangle ABC$.',bc:'$\\kc{BC}$ corresponds to $\\kc{DE}$.',ab:'$\\ka{AB}$ is the whole side. Its partner in the small triangle is $\\ka{AD}$, not $DB$.',ac:'$\\kb{AC}$ is the whole side. Its partner is $\\kb{AE}$.',A:'$\\angle A$ is shared by both triangles.',D:'$\\angle ADE=\\angle ABC$ (corresponding angles of parallel lines).',E:'$\\angle AED=\\angle ACB$ (corresponding angles of parallel lines).',B:'$\\angle B$ matches $\\angle D$.',C:'$\\angle C$ matches $\\angle E$.'}[k])+(k==='de'?'<br>So $\\triangle ADE\\sim\\triangle ABC$ by AA.':''));
+
+/* lessons come from content.json, edited in editor.html */
+function render(D){ws(D);extras(D);$('goals').innerHTML=safe(D.goals);$('ex').innerHTML='';D.examples.forEach((x,i)=>{const d=document.createElement('div');d.className='card';d.innerHTML=`<p><b>Example ${i+1}.</b> ${safe(x.q)}</p><div></div><button>Show next step</button>`;let n=0;const b=d.querySelector('button');b.onclick=()=>{d.querySelector('div').insertAdjacentHTML('beforeend',`<p>${safe(x.steps[n++]||'')}</p>`);if(n>=x.steps.length)b.hidden=true};$('ex').append(d)});
+Q=D.quiz.map(x=>[x.q,x.opts,x.ans,x.why]);quiz();
+all('.note').forEach(e=>e.remove());D.notes.forEach(n=>{const c=document.querySelector(`[data-p="${n.page}"]`);if(!c)return;const d=document.createElement('div');d.className='info note';d.innerHTML=safe(n.text);if(/^((files|assets)\/[\w.-]+$|blob:)/.test(n.file)){const a=document.createElement('a');a.href=n.file;a.style.color='inherit';a.target='_blank';if(/\.(png|jpe?g|gif|webp)$/i.test(n.file)){const m=new Image();m.src=n.file;m.alt=n.text;m.style.maxWidth='100%';a.append(m)}else a.textContent='Open file';d.append(document.createElement('br'),a)}c.append(d)})}
+let Q=[];
+/* quiz */
+function quiz(){let done=0,right=0;$('quiz').innerHTML='';$('score').textContent='';Q.forEach((q,i)=>{const d=document.createElement('div');d.className='opts';d.innerHTML=`<div><b>${i+1}.</b> ${safe(q[0])}</div>`;const r=document.createElement('p');q[1].map((o,j)=>[o,j]).sort(()=>Math.random()-.5).forEach(([o,j])=>{const b=document.createElement('button');b.innerHTML=safe(o);b.dataset.j=j;b.onclick=()=>{const ok=j===q[2];right+=ok;done++;d.querySelectorAll('button').forEach(x=>{x.disabled=true;if(+x.dataset.j===q[2])x.classList.add('right')});if(!ok)b.classList.add('wrong');r.innerHTML=safe(ok?'✓ Nailed it. ':`✗ Answer: ${q[1][q[2]]}. `)+safe(q[3]);if(done===Q.length)$('score').textContent=`Score: ${right} of ${Q.length}`};d.append(b)});d.append(r);$('quiz').append(d)})}
+/* optional version 2 fields; anything missing keeps the built-in text */
+function picture(o){if(!/^((files|assets)\/[\w.-]+\.(png|jpe?g)|blob:.+)$/i.test(o?.image))return null;const m=new Image();m.src=o.image;m.alt=o.alt||'Lesson image';m.style.maxWidth='100%';m.style.display='block';return m}
+function extras(D){all('.extra').forEach(e=>e.remove());all('[data-p]').forEach(c=>{const x=D.screens?.[c.dataset.p],h=c.querySelector('h2');h.was??=h.textContent;h.textContent=x?.title||h.was;
+let at=h;for(const k of['intro','instructions'])if(x?.[k]){const p=document.createElement('p');p.className='extra';p.innerHTML=safe(x[k]);at.after(p);at=p}const m=picture(x);if(m){m.className='extra';at.after(m)}});
+const k=D.activities?.scale,r=$('sk');if(k&&[k.min,k.max,k.step].every(Number.isFinite)&&k.min>0&&k.min<k.max&&k.max<=3&&k.step>0){Object.assign(r,{min:k.min,max:k.max,step:k.step});r.value=Math.min(k.max,Math.max(k.min,2));r.dispatchEvent(new Event('input'))}
+const v=D.media?.video;if(/^(week1|(files|assets)\/[\w.-]+)\.mp4$/.test(v)&&$('vid').getAttribute('src')!==v)$('vid').src=v}
+$('again').onclick=quiz;fetch('content.json',{cache:'no-store'}).then(x=>x.json()).then(d=>window.previewing||render(d)).catch(()=>{$('quiz').textContent=$('ex').textContent='Could not load the lesson. Check your connection and reload.'});
+
+/* 3D lab */
+let scene='lamp',world=null;
+const COL=['--a','--b','--c'];
+const INFO={lamp:{mission:'Mission: find which shadow side matches the card side of length 3. Then move the wall.',slider:['Wall distance',3,6,.5,4],parts:['Lamp','Card side 4','Card side 3','Card side 5','Corner A'],
+text:(key,v)=>{const k=v/2;if(key==='lamp')return`The lamp is the <b>center of the enlargement</b>. The card is 2 units away and the wall is ${v} units away, so $k=\\frac{${v}}{2}=${k}$.`;
+if(key[0]==='s'){const i=+key[1],s=[4,3,5][i];return`<b>Matching sides</b> (same color)$$\\frac{${kk(i,'\\text{shadow}')}}{${kk(i,'\\text{card}')}}=\\frac{${kk(i,s*k)}}{${kk(i,s)}}=${k}$$`}
+return'Card corner and shadow corner lie on one light ray. They are <b>corresponding vertices</b>, with equal angles.'}},
+sun:{mission:'Mission: tap the parts, then find the height of the post.',slider:['Person’s height',1,2,.1,1.6],parts:['Sun ray','Height','Shadow','Right angle'],
+text:(key,h)=>{const s=f(1.5*h);if(key==='r')return'Sun rays are <b>parallel</b>, so both rays meet the ground at the same angle: one pair of equal angles.';
+if(key==='c')return'Post and person both stand upright: $90^\\circ=90^\\circ$. With the equal ray angle, the triangles are similar by <b>AA</b>.';
+if(key==='s0')return`<b>Heights</b> correspond: $$\\frac{\\ka{\\text{post}}}{\\ka{${h}}}=\\frac{\\kb{6}}{\\kb{${s}}}$$ Now solve for the post.`;
+return`<b>Shadows</b> correspond: $\\kb{6}$ m and $\\kb{${s}}$ m.`}}};
+const keyOf={lamp:['lamp','s0','s1','s2','v'],sun:['r','s0','s1','c']};
+function pick(key){const v=+$('ht').value;put('i6',INFO[scene].text(key,v));if(world){world.sel=key;world.paint()}}
+function setup(){const I=INFO[scene],[label,min,max,step,val]=I.slider,h=$('ht');Object.assign(h,{min,max,step});h.value=val;$('sh').textContent='';$('sl').textContent=label;$('mission').textContent=I.mission;
+all('[data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===scene));$('parts').innerHTML='';I.parts.forEach((n,i)=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>pick(keyOf[scene][i]);$('parts').append(b)});$('i6').textContent='Tap a part to unlock it.';if(world){world.sel=null;world.draw()}}
+all('[data-s]').forEach(b=>b.onclick=()=>{scene=b.dataset.s;setup()});setup();$('ht').oninput=()=>{$('sh').textContent=$('sl').textContent+': '+$('ht').value;if(world){world.draw();if(world.sel)pick(world.sel)}};
+$('load').onclick=()=>{$('load').textContent='Loading…';const e=document.createElement('script');e.src='https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js';e.integrity='sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu';e.crossOrigin='anonymous';const fail=()=>{$('three').textContent='The 3D picture cannot run here. Use the buttons to read about each part.';$('load').hidden=true;$('ctl').hidden=false};e.onload=()=>{try{model();$('load').hidden=true}catch(x){fail()}};e.onerror=fail;document.head.append(e)};
+function model(){const T=THREE,W=$('three').clientWidth||300,R=new T.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.setSize(W,W*.8);
+const sc=new T.Scene(),cam=new T.PerspectiveCamera(42,1.25,.1,100),G=new T.Group();sc.add(G);cam.position.set(1,5,11);cam.lookAt(0,1.8,0);
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim(),V=a=>new T.Vector3(...a);
+const add=(geo,color,key,pos)=>{const m=new T.Mesh(geo,new T.MeshBasicMaterial({color:css(color)}));if(pos)m.position.copy(pos);m.userData={key,color};G.add(m);return m};
+const edge=(p,q,color,key,r=.08)=>{const a=V(p),d=V(q).sub(a),m=add(new T.CylinderGeometry(r,r,d.length(),8),color,key,a.clone().addScaledVector(d,.5));m.quaternion.setFromUnitVectors(V([0,1,0]),d.clone().normalize())};
+const ball=(p,color,key,r=.17)=>add(new T.SphereGeometry(r,12,8),color,key,V(p));
+const paint=()=>{G.children.forEach(m=>{if(!m.userData.color)return;const hit=m.userData.key===world.sel;m.material.color.set(css(hit?'--ink':m.userData.color));m.scale.x=m.scale.z=hit?1.8:1});R.render(sc,cam)};
+const draw=()=>{while(G.children.length){const m=G.children[0];G.remove(m);m.geometry.dispose();m.material.dispose()}const v=+$('ht').value;
+G.add(new T.GridHelper(12,12,css('--line'),css('--line')));
+if(scene==='lamp'){const L=[-4,2.2,0],card=[[-2,1.75,.6],[-2,1.75,-.6],[-2,2.65,.6]],sh=card.map(c=>c.map((x,i)=>L[i]+(x-L[i])*v/2));ball(L,'--ink','lamp',.3);
+[[0,1],[0,2],[1,2]].forEach(([i,j],n)=>{edge(card[i],card[j],COL[n],'s'+n);edge(sh[i],sh[j],COL[n],'s'+n)});const w=add(new T.PlaneGeometry(4.4,3.4),'--line',null,V([v-4.05,1.7,0]));w.rotation.y=Math.PI/2;w.material.transparent=true;w.material.opacity=.15;w.material.side=2;w.userData={};card.forEach((c,i)=>{edge(L,sh[i],'--line','lamp',.015);ball(c,'--ink','v',.12);ball(sh[i],'--ink','v')})}
+else{[[-4,-1,4],[1,1,v]].forEach(([x,z,h])=>{const t=[x,h,z],o=[x,0,z],e=[x+1.5*h,0,z];edge(o,t,'--a','s0');edge(o,e,'--b','s1');edge(t,e,'--c','r');ball(o,'--ink','c')})}paint()};
+world={sel:null,draw,paint};$('three').append(R.domElement);$('ctl').hidden=false;draw();
+const el=R.domElement,ray=new T.Raycaster();let start=null,last=0;
+el.onpointerdown=e=>{start=last=e.clientX};el.onpointercancel=()=>start=null;
+el.onpointermove=e=>{if(start===null)return;G.rotation.y+=(e.clientX-last)*.01;last=e.clientX;R.render(sc,cam)};
+el.onpointerup=e=>{if(start!==null&&Math.abs(e.clientX-start)<8){const b=el.getBoundingClientRect();G.updateMatrixWorld();
+/* nearest part on screen: easier for fingers than an exact hit */
+let best=null,dist=30;G.children.forEach(m=>{if(!m.userData.key)return;const h=m.geometry.parameters.height||0;for(const t of h?[-.4,-.2,0,.2,.4]:[0]){const p=m.localToWorld(V([0,t*h,0])).project(cam),d=Math.hypot((p.x+1)*b.width/2+b.left-e.clientX,(1-p.y)*b.height/2+b.top-e.clientY);if(d<dist){dist=d;best=m.userData.key}}});if(best)pick(best)}start=null}}
+all('[data-th]').forEach(b=>b.addEventListener('click',()=>{d3();d4();world&&world.draw()}));
+
+/* ---- student workspace ---- */
+const SCREENS=['Same shape, or impostor?','Find the partners','Watch it grow','Stretch, turn, flip','Three shortcuts','3D lab','Solve it with me','Boss level'];
+const NAMES=[...SCREENS];const inPreview=window.parent!==window;let files=[{name:'Week 1 video',href:'week1.mp4',type:'Video'}],kind='All',PR={seen:[],marks:[],last:0};
+const ls=(k,v)=>{try{if(v!==undefined)localStorage.setItem(k,v);return localStorage.getItem(k)}catch(e){return null}};
+try{const o=JSON.parse(ls('palms-progress'));if(Array.isArray(o?.seen)&&Array.isArray(o.marks))PR=o}catch(e){}
+function tile(box,text,href){const a=document.createElement('a');a.className='tile';a.href=href;a.textContent=text;$(box).append(a)}
+function list(){const q=$('q').value.trim().toLowerCase(),hit=t=>t.toLowerCase().includes(q);$('res').innerHTML='';$('types').innerHTML='';
+['All',...new Set(files.map(f=>f.type))].forEach(t=>{const b=document.createElement('button');b.textContent=t;b.setAttribute('aria-pressed',t===kind);b.onclick=()=>{kind=t;list()};$('types').append(b)});
+files.filter(f=>(kind==='All'||f.type===kind)&&hit(f.name+' '+(f.tags||'grade 9 mathematics term 3 week 1'))).forEach(f=>{tile('res',`${f.name} (${f.type})`,f.href);$('res').lastChild.target='_blank'});
+if(q)SCREENS.forEach((n,i)=>hit(n)&&tile('res',`Lesson screen ${i+1}: ${n}`,'#week1-'+(i+1)));if(q)items.forEach(c=>hit(`${title(c)} week ${c.week} ${c.title}`)&&tile('res',c.title,'#l-'+c.id));if(!$('res').children.length)$('res').textContent='Nothing matches.'}
+function ws(D){SCREENS.forEach((n,i)=>SCREENS[i]=D.screens?.[i+1]?.title||NAMES[i]);$('obj').textContent=D.goals;const v=D.media?.video;files=[{name:'Week 1 video',href:/^(week1|(files|assets)\/[\w.-]+)\.mp4$/.test(v)?v:'week1.mp4',type:'Video'}];
+items=(Array.isArray(D.courses)?D.courses:[]).filter(c=>c&&/^\w+$/.test(c.id)&&c.grade&&c.subject&&c.term&&c.week&&c.title);
+[...(D.notes||[]),...items.flatMap(c=>[c,...(Array.isArray(c.pages)?c.pages:[]).filter(Boolean).map(p=>({...c,file:p.file}))])].forEach(n=>{if(!/^(files|assets)\/[\w.-]+$/.test(n.file))return;const x=n.file.split('.').pop().toLowerCase();files.push({name:n.file.split('/')[1],href:n.file,type:{pdf:'PDF',pptx:'PowerPoint',docx:'Word',mp4:'Video'}[x]||'Image',tags:n.subject?`${title(n)} week ${n.week} ${n.title}`:''})});
+[...Object.values(D.screens||{}),...items.flatMap(c=>[c,...(Array.isArray(c.pages)?c.pages:[])])].forEach(o=>{if(/^(files|assets)\/[\w.-]+\.(png|jpe?g)$/i.test(o?.image))files.push({name:o.alt||o.image.split('/')[1],href:o.image,type:'Image'})});view()}
+function dash(){$('mods').innerHTML=$('prog').innerHTML=$('cont').innerHTML='';SCREENS.forEach((n,i)=>tile('mods',`${i+1}. ${n}${PR.seen.includes(i+1)?' (opened)':''}`,'#week1-'+(i+1)));
+if(PR.last){tile('cont',`Continue learning: ${SCREENS[PR.last-1]}`,'#week1-'+PR.last)}
+const p=document.createElement('p');p.textContent=`Week 1: ${PR.seen.length} of 8 screens opened.`;$('prog').append(p);if(PR.last)tile('prog','Recently opened: '+SCREENS[PR.last-1],'#week1-'+PR.last);
+PR.marks.forEach(n=>tile('prog','Bookmarked: '+SCREENS[n-1],'#week1-'+n))}
+const MATH={grade:'9',subject:'Mathematics',term:'3'};let items=[];
+const ICON={mathematics:'M4 7h8M8 3v8M15 7h6M5 15l6 6M11 15l-6 6M15 16h6M15 20h6',science:'M9 3h6M10 3v6l-6 11h16L14 9V3',english:'M4 20L10 4l6 16M6 15h8M19 10v10',filipino:'M4 5h16v11H9l-5 4z'};
+const key=c=>[c.grade,c.subject,c.term].map(x=>String(x).trim().toLowerCase()).join('|'),title=c=>`Grade ${c.grade} ${c.subject}, Term ${c.term}`;
+function add(box,tag,text,cls){const x=document.createElement(tag);x.textContent=text;if(cls)x.className=cls;box.append(x);return x}
+function link(box,text,href,subject){const a=add(box,'a','','tile');a.href=href;if(subject){const n='http://www.w3.org/2000/svg',v=document.createElementNS(n,'svg'),p=document.createElementNS(n,'path');v.setAttribute('class','i');v.setAttribute('viewBox','0 0 24 24');v.setAttribute('aria-hidden','true');p.setAttribute('d',ICON[subject.toLowerCase()]||'M4 5a2 2 0 012-2h13v18H6a2 2 0 01-2-2z');v.append(p);a.append(v)}add(a,'span',text)}
+const weeks=l=>[...new Set(l.map(c=>String(c.week)))].sort((x,y)=>x-y);
+function week(box,l){weeks(l).forEach(w=>{add(box,'h2','Week '+w);l.filter(c=>String(c.week)===w).forEach(c=>link(box,c.title,'#l-'+c.id))})}
+function catalogue(){const h=location.hash.slice(1),all=new Map([[key(MATH),[MATH]]]);items.forEach(c=>{const k=key(c);all.has(k)?all.get(k).push(c):all.set(k,[c])});
+const url=k=>k===key(MATH)?'#course':'#s-'+encodeURIComponent(k),groups=[...all].sort((a,b)=>a[0].localeCompare(b[0],undefined,{numeric:true}));
+$('homec').innerHTML=$('cat').innerHTML=$('more').innerHTML=$('v-sub').innerHTML=$('v-item').innerHTML='';let grade;
+groups.forEach(([k,l])=>{const c=l[0];link($('homec'),title(c),url(k),c.subject);if(c.grade!==grade){grade=c.grade;add($('cat'),'h2','Grade '+grade)}link($('cat'),`${c.subject}, Term ${c.term}`,url(k),c.subject)});
+week($('more'),all.get(key(MATH)).slice(1));
+const sub=h.startsWith('s-')&&groups.find(([k])=>'s-'+encodeURIComponent(k)===h);if(sub){const l=sub[1];add($('v-sub'),'h1',l[0].subject);add($('v-sub'),'p',`Grade ${l[0].grade}, Term ${l[0].term}`);week($('v-sub'),l)}
+const hm=h.match(/^l-(\w+?)(?:-(\d+))?$/),it=hm&&items.find(c=>c.id===hm[1]);if(it){const box=$('v-item'),pages=[it,...(Array.isArray(it.pages)?it.pages:[]).filter(Boolean)],n=Math.min(Math.max(+hm[2]||1,1),pages.length),p=pages[n-1],go=i=>location.hash='l-'+it.id+'-'+i;
+link(box,'Course',url(key(it)));add(box,'p',`${title(it)}, Week ${it.week}: screen ${n} of ${pages.length}`);const bar=add(box,'progress','');bar.max=pages.length;bar.value=n;bar.style.width='100%';
+const jump=add(box,'select','');jump.id='ljump';jump.setAttribute('aria-label','Go to screen');pages.forEach((x,i)=>jump.add(new Option(`${i+1}. ${x.title||it.title}`,i+1,false,i+1===n)));jump.onchange=()=>go(jump.value);
+const card=add(box,'div','','card');add(card,'h2',p.title||it.title);add(card,'p',p.text||'').style.whiteSpace='pre-wrap';const pic=picture(p);if(pic)card.append(pic);
+if(p.answer){const d=add(card,'details','');add(d,'summary','Show answer');add(d,'p',p.answer).style.whiteSpace='pre-wrap'}
+if(/^(files|assets)\/[\w.-]+$/.test(p.file)){link(card,'Open attachment: '+p.file.split('/')[1],p.file);card.lastChild.target='_blank'}
+const row=add(box,'div','','row');row.id='lsteps';const back=add(row,'button',n===1?'Course page':'Back'),next=add(row,'button',n===pages.length?'Finish':'Next','go');back.onclick=()=>n===1?location.hash=url(key(it)):go(n-1);next.onclick=()=>n===pages.length?location.hash=url(key(it)):go(n+1);
+if(window.renderMathInElement)renderMathInElement(card,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false}]})}
+return sub?'sub':it?'item':null}
+function view(){const h=location.hash.slice(1),m=h.match(/^week1-([1-8])$/),v=catalogue()||(['courses','course','resources','progress','settings'].includes(h)?h:'home');
+document.querySelectorAll('#home>section').forEach(s=>s.hidden=s.id!=='v-'+v);document.querySelectorAll('[data-v]').forEach(a=>a.toggleAttribute('aria-current',!m&&(a.dataset.v===v||['course','sub','item'].includes(v)&&a.dataset.v==='courses')));
+if(m){const n=+m[1];if(!inPreview){if(!PR.seen.includes(n))PR.seen.push(n);PR.last=n;ls('palms-progress',JSON.stringify(PR))}$('bm').setAttribute('aria-pressed',PR.marks.includes(n))}
+document.body.classList.toggle('study',!!m||v==='item');
+if(m){const n=+m[1];$('count').textContent=`Week 1, screen ${n} of 8`;$('bar').value=n;$('jump').replaceChildren(...SCREENS.map((t,i)=>new Option(`${i+1}. ${t}`,i+1,false,i+1===n)));$('look').value=document.documentElement.dataset.t;$('back').textContent=n===1?'Course page':'Back';$('next').textContent=n===8?'Finish':'Next'}
+$('side').classList.remove('open');$('menu').setAttribute('aria-expanded',false);dash();list();scrollTo(0,0)}
+$('bm').onclick=()=>{const n=now();PR.marks=PR.marks.includes(n)?PR.marks.filter(x=>x!==n):[...PR.marks,n];$('bm').setAttribute('aria-pressed',PR.marks.includes(n));if(!inPreview)ls('palms-progress',JSON.stringify(PR))};
+$('menu').onclick=()=>$('menu').setAttribute('aria-expanded',$('side').classList.toggle('open'));
+$('jump').onchange=e=>location.hash='week1-'+e.target.value;$('look').onchange=e=>document.querySelector(`[data-th="${e.target.value}"]`).click();
+$('q').oninput=()=>{if($('q').value&&location.hash!=='#resources')location.hash='resources';list()};
+for(const[id,attr,val]of[['big','data-size','big'],['calm','data-calm','1']]){const set=on=>{on?document.documentElement.setAttribute(attr,val):document.documentElement.removeAttribute(attr);$(id).setAttribute('aria-pressed',on);ls('palms-'+id,on?1:0)};set(ls('palms-'+id)==='1');$(id).onclick=()=>set($(id).getAttribute('aria-pressed')!=='true')}
+addEventListener('hashchange',view);view();
+</script></body></html>
