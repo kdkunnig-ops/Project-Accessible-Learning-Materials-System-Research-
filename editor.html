@@ -1,0 +1,103 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PALMS Teacher Studio</title><style>
+:root{--a:#3949ab;--l:#d5d9e2}*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;background:#f5f6f8;color:#1d2433}
+header,.tabs{display:flex;flex-wrap:wrap;gap:8px;padding:8px 12px;background:#fff;border-bottom:1px solid var(--l);align-items:center}header b{margin-right:auto}
+button,.f,input,textarea,select{font:inherit;color:inherit;background:#fff;border:1px solid var(--l);border-radius:8px;padding:8px 12px;min-height:44px}button,.f{cursor:pointer}
+input,textarea{width:100%}textarea{min-height:96px}input[type=file]{display:none}label{display:block;margin:12px 0}:focus-visible{outline:3px solid var(--a)}
+button[aria-pressed=true]{background:var(--a);color:#fff}.card{background:#fff;border:1px solid var(--l);border-radius:8px;padding:12px;margin:12px 0}
+main{display:grid;grid-template-columns:230px minmax(0,1fr) minmax(0,1fr);gap:12px;padding:12px}#screens button{display:block;width:100%;text-align:left;margin-bottom:6px}
+iframe{display:block;height:75vh;border:1px solid var(--l);background:#fff}.tabs{display:none}#msg{position:sticky;bottom:0;margin:0;padding:8px 12px;background:#fff;border-top:1px solid var(--l)}
+@media(max-width:999px){main{display:block}.tabs{display:flex}.tabs button{flex:1}main>section:not(.on){position:absolute;left:-9999px;width:360px}}
+</style></head><body>
+<header><b>PALMS Teacher Studio · Week 1</b><button id="reload">Load published</button><label class="f">Import Project<input id="imp" type="file" accept=".json"></label><button id="dl">Export Project</button></header>
+<details id="pub" class="card" style="margin:12px"><summary><b>Publish &amp; Export</b></summary>
+<p id="conn"></p><label>Fine-grained token (this repository only, Contents: Read and write)<input id="tok" type="password" autocomplete="off" spellcheck="false"></label>
+<button id="connect">Connect GitHub</button> <button id="disconnect">Disconnect</button><label>Branch<select id="branch"></select></label>
+<p id="changes"></p><p>Uploaded files are kept only until you close this page. Publish before leaving.</p>
+<button id="validate">Validate Changes</button> <button id="publish">Publish Changes</button><p id="log" role="status"></p><p id="last"></p></details>
+<nav class="tabs"><button data-t="screens">Screens</button><button data-t="form">Edit</button><button data-t="preview">Preview</button></nav>
+<main><section id="screens" aria-label="Lesson screens"></section><section id="form" class="on" aria-label="Screen fields"></section>
+<section id="preview" aria-label="Student preview"><button data-w="390">Phone</button> <button data-w="768">Tablet</button> <button data-w="1024">Computer</button><iframe id="frame" title="Student preview"></iframe></section></main>
+<p id="msg" role="status"></p>
+<script>
+const $=i=>document.getElementById(i),say=t=>$('msg').textContent=t,KEY='palms-draft2';
+const names=['Same shape, or impostor?','Find the partners','Watch it grow','Stretch, turn, flip','Three shortcuts','3D lab','Solve it with me','Boss level'];
+let D={goals:'',notes:[],examples:[],quiz:[]},page=1,timer,wide=390,ready=false;
+const el=(tag,text,parent)=>{const e=document.createElement(tag);e.textContent=text;parent.append(e);return e};
+function check(o){const ok=o&&typeof o.goals==='string'&&Array.isArray(o.examples)&&o.examples.every(x=>x&&Array.isArray(x.steps))&&Array.isArray(o.quiz)&&o.quiz.every(x=>x&&Array.isArray(x.opts))&&(o.notes===undefined||Array.isArray(o.notes));
+if(!ok)throw Error('This is not a PALMS content file.');o.notes??=[];return o}
+function changed(){setTimeout(status);try{localStorage.setItem(KEY,JSON.stringify(D));say('Draft saved on this device. Not published.')}catch(e){say('Draft not saved. Download content.json to keep your work.')}clearTimeout(timer);timer=setTimeout(show,500)}
+function show(){if(!ready)return;try{const w=$('frame').contentWindow;w.previewing=true;w.render(JSON.parse(JSON.stringify(D)));w.location.hash='week1-'+page}catch(e){say('Preview needs the new index.html beside this file, opened through a web server.')}}
+function size(){const f=$('frame'),w=$('preview').clientWidth||360;f.style.width=wide+'px';f.style.zoom=Math.min(1,w/wide);document.querySelectorAll('[data-w]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.w===wide))}
+function tab(t){document.querySelectorAll('main>section').forEach(s=>s.classList.toggle('on',s.id===t));document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));size()}
+function field(box,label,value,set,tag='textarea'){const l=el('label',label,box),i=el(tag,'',l);i.value=value??'';i.oninput=()=>{set(i.value);changed()}}
+function group(title,list,blank,fields){const f=$('form');el('h3',title,f);list.forEach(([x,i,all])=>{const c=el('div','',f);c.className='card';el('b',`${title} ${i+1}`,c);fields(c,x);
+el('button','Delete',c).onclick=()=>{if(confirm('Delete this item?')){all.splice(all.indexOf(x),1);draw();changed()}}});el('button','Add '+title.toLowerCase(),f).onclick=()=>{blank();draw();changed()}}
+const each=a=>a.map((x,i)=>[x,i,a]);
+function draw(){const s=$('screens');s.innerHTML='';names.forEach((n,i)=>{const b=el('button',`${i+1}. ${D.screens?.[i+1]?.title||n}`,s);b.setAttribute('aria-pressed',page===i+1);b.onclick=()=>{page=i+1;draw();tab('form');show()}});
+const f=$('form');f.innerHTML='';el('h2',`Screen ${page}: ${names[page-1]}`,f);el('p','Leave a box empty to keep the built-in text. Math goes between $ signs.',f);
+const x=D.screens?.[page]||{},put=(k,v)=>{D.schemaVersion=2;((D.screens??={})[page]??={})[k]=v};
+field(f,'Screen title',x.title,v=>put('title',v),'input');field(f,'Introduction',x.intro,v=>put('intro',v));field(f,'Extra instructions',x.instructions,v=>put('instructions',v));
+if(page===1)field(f,'Learning objectives',D.goals,v=>D.goals=v);
+const notes=D.notes.filter(n=>+n.page===page);
+group('Note',notes.map((n,i)=>[n,i,D.notes]),()=>D.notes.push({page,text:'',file:''}),(c,n)=>{field(c,'Note text',n.text,v=>n.text=v);if(n.file)el('p','Attached: '+n.file,c);attach(c,'Upload attachment','image/*,.pdf,.docx,.pptx,.mp4',p=>n.file=p)});
+if(page===3){if(D.media?.video)el('p','Video: '+D.media.video,f);attach(f,'Upload lesson video (.mp4)','.mp4',p=>(D.media??={}).video=p)}
+if(page===7)group('Example',each(D.examples),()=>D.examples.push({q:'',steps:['']}),(c,e)=>{field(c,'Problem',e.q,v=>e.q=v);field(c,'Solution steps, one per line',e.steps.join('\n'),v=>e.steps=v.split('\n'))});
+if(page===8)group('Question',each(D.quiz),()=>D.quiz.push({q:'',opts:['',''],ans:0,why:''}),(c,q)=>{field(c,'Question',q.q,v=>q.q=v);field(c,'Choices, one per line',q.opts.join('\n'),v=>q.opts=v.split('\n'));field(c,'Correct choice number',q.ans+1,v=>q.ans=v-1,'input');field(c,'Explanation',q.why,v=>q.why=v)})}
+async function published(){if(token){const s=await snapshot();if(s.remote){store(BASE,s.remote);return JSON.parse(s.remote)}}return check(await(await fetch('content.json',{cache:'no-store'})).json())}
+$('reload').onclick=async()=>{if(!confirm('Replace your draft with the published content?'))return;try{D=await published();draw();changed()}catch(e){say('Could not load content.json.')}};
+$('imp').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const o=check(JSON.parse(await f.text()));if(!confirm('Replace your draft?'))return;D=o;draw();changed()}catch(err){say('Import failed: '+err.message)}};
+$('dl').onclick=()=>{const i=D.quiz.findIndex(q=>q.opts.length<2||q.opts.some(o=>!String(o).trim())||!Number.isInteger(q.ans)||q.ans<0||q.ans>=q.opts.length);
+if(i>=0){page=8;draw();tab('form');return say(`Question ${i+1}: remove blank choices and check the correct number.`)}
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D,null,1)],{type:'application/json'}));a.download='content.json';a.click();say('Exported content.json. Uploaded files are not included.')};
+/* ---- GitHub publishing. The token lives only in this variable. ---- */
+const REPO='kdkunnig-ops/Project-Accessible-Learning-Materials-System-Research-',BASE='palms-base';
+let token='',busy=false,last='';const pending=new Map();
+const note=t=>{$('log').textContent=t;say(t)},enc=s=>s.split('/').map(encodeURIComponent).join('/'),norm=o=>JSON.stringify(check(JSON.parse(JSON.stringify(o))));
+const store=(k,v)=>{try{if(v!==undefined)localStorage.setItem(k,v);return localStorage.getItem(k)}catch(e){return null}};
+async function gh(path,method='GET',body){let r;try{r=await fetch('https://api.github.com/repos/'+REPO+path,{method,cache:'no-store',headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+token,'X-GitHub-Api-Version':'2026-03-10'},body:body&&JSON.stringify(body)})}catch(e){throw Error('Could not reach GitHub. Check your connection.')}
+if(r.ok)return r.json();const why={401:'Invalid or expired token.',403:'Permission refused, or rate limit reached. The token needs Contents: Read and write on this repository.',404:'Repository, branch or file not found, or the token has no access to it.',409:'The branch changed or there is a commit conflict. Publish again.',422:'GitHub rejected the request. The branch may have changed or be protected.'};
+throw Error(`${r.status}: ${why[r.status]||'GitHub request failed.'}`)}
+const text64=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+const file64=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.onerror=()=>no(Error('Could not read '+f.name));r.readAsDataURL(f)});
+async function snapshot(){const branch=$('branch').value,head=(await gh('/git/ref/heads/'+enc(branch))).object.sha,tree=(await gh('/git/commits/'+head)).tree.sha,t=await gh(`/git/trees/${tree}?recursive=1`);
+if(t.truncated)throw Error('Repository is too large to check safely.');const files=new Map(t.tree.map(x=>[x.path,x.sha])),sha=files.get('content.json');
+const remote=sha?norm(JSON.parse(text64((await gh('/git/blobs/'+sha)).content))):null;return{branch,head,tree,files,remote}}
+const refs=o=>[...new Set([...o.notes.map(n=>n.file),o.media?.video].filter(p=>/^(files|assets)\//.test(p||'')))];
+function problem(files){check(D);const i=D.quiz.findIndex(q=>q.opts.length<2||q.opts.some(o=>!String(o).trim())||!Number.isInteger(q.ans)||q.ans<0||q.ans>=q.opts.length);
+if(i>=0)return`Question ${i+1}: remove blank choices and check the correct number.`;
+const lost=files&&refs(D).find(p=>!pending.has(p)&&!files.has(p));return lost?`Missing file ${lost}. Upload it again.`:''}
+function status(){const on=!!token;$('conn').textContent=on?`Connected to ${REPO}`:'Not connected';$('disconnect').disabled=!on||busy;
+['connect','validate','publish','branch'].forEach(i=>$(i).disabled=busy||(i!=='connect'&&!on));
+const b=store(BASE);$('changes').textContent=`content.json: ${b===null?'not compared yet':b===JSON.stringify(D)?'no changes':'has unpublished changes'}. Files waiting to upload: ${[...pending.keys()].join(', ')||'none'}.`;
+$('last').textContent=last||store('palms-last')||'No publish recorded on this device.'}
+async function run(fn){if(busy)return;busy=true;status();try{await fn()}catch(e){note(e.message)}busy=false;status()}
+$('connect').onclick=()=>run(async()=>{const v=$('tok').value.trim()||token;$('tok').value='';if(!v.startsWith('github_pat_'))throw Error('Paste a fine-grained token (it starts with github_pat_).');token=v;
+try{note('Connecting…');const repo=await gh(''),list=[];for(let p=1;;p++){const a=await gh('/branches?per_page=100&page='+p);list.push(...a);if(a.length<100)break}
+$('branch').innerHTML='';list.forEach(b=>el('option',b.name,$('branch')));$('branch').value=repo.default_branch;const s=await snapshot();
+if(s.remote&&!store(BASE)&&norm(D)===s.remote)store(BASE,JSON.stringify(D));note('Connected. Write permission is confirmed when you publish.')}catch(e){token='';throw e}});
+$('disconnect').onclick=()=>{token='';$('tok').value='';$('branch').innerHTML='';note('Disconnected. Token cleared.');status()};
+$('validate').onclick=()=>run(async()=>{const s=await snapshot();note(problem(s.files)||'Validation passed.')});
+$('publish').onclick=()=>run(async()=>{note('1/4 Checking the branch…');const s=await snapshot(),bad=problem(s.files);if(bad)throw Error(bad);
+if(s.remote&&s.remote!==store(BASE)&&s.remote!==norm(D)&&!confirm('GitHub has lesson content that this draft did not start from. Publishing will replace it. Continue?'))return note('Publish cancelled.');
+const data=JSON.stringify(D),json=JSON.stringify(JSON.parse(data),null,1)+'\n',used=refs(D),up=[...pending].filter(([p])=>used.includes(p)),entries=[];
+const blob=async(path,content,encoding)=>{const sha=(await gh('/git/blobs','POST',{content,encoding})).sha;entries.push({path,mode:'100644',type:'blob',sha})};
+note('2/4 Uploading files…');await blob('content.json',json,'utf-8');for(const[p,f]of up)await blob(p,await file64(f),'base64');
+const over=entries.filter(e=>e.path!=='content.json'&&s.files.has(e.path)&&s.files.get(e.path)!==e.sha).map(e=>e.path);
+if(over.length&&!confirm('Replace existing file(s): '+over.join(', ')+'?'))return note('Publish cancelled.');
+note('3/4 Creating one commit…');const tree=(await gh('/git/trees','POST',{base_tree:s.tree,tree:entries})).sha;
+if(tree!==s.tree){const c=await gh('/git/commits','POST',{message:'Publish lesson from PALMS Teacher Studio',tree,parents:[s.head]});
+note('4/4 Updating '+s.branch+'…');const r=await gh('/git/refs/heads/'+enc(s.branch),'PATCH',{sha:c.sha,force:false});if(r.object?.sha!==c.sha)throw Error('GitHub did not confirm the branch update.');
+last=`Published ${new Date().toLocaleString()} to ${s.branch}, commit ${c.sha.slice(0,7)}.`;store('palms-last',last)}
+store(BASE,data);up.forEach(([p])=>pending.delete(p));
+if(tree===s.tree)return note('Nothing to publish. GitHub already matches.');
+note(last+' Checking the live site…');const want=norm(JSON.parse(data));
+for(let i=0;i<12;i++){await new Promise(r=>setTimeout(r,10000));try{if(norm(await(await fetch('content.json?t='+Date.now(),{cache:'no-store'})).json())===want)return note(last+' The site serving this editor now shows it.')}catch(e){}}
+note(last+' The live site does not show it yet. Check GitHub Pages under the repository’s Actions tab.')});
+function attach(box,label,accept,set){const l=el('label',label,box);l.className='f';const i=el('input','',l);i.type='file';i.accept=accept;
+i.onchange=()=>{const f=i.files[0];if(!f)return;if(f.size>25e6)return say('File is over 25 MB.');const p='assets/'+f.name.replace(/[^\w.-]+/g,'-').replace(/\.\w+$/,m=>m.toLowerCase());pending.set(p,f);set(p);draw();changed()}}
+onbeforeunload=e=>{if(pending.size||busy){e.preventDefault();e.returnValue=''}};
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>tab(b.dataset.t));document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{wide=+b.dataset.w;size()});onresize=size;
+(async()=>{try{localStorage.removeItem('palms-tok')}catch(e){}
+try{const d=localStorage.getItem(KEY);D=d?check(JSON.parse(d)):await published();if(d)say('Draft restored.');else store(BASE,JSON.stringify(D))}catch(e){say('Could not load content. Use Import.')}
+$('frame').onload=()=>setTimeout(()=>{ready=true;show()},1000);$('frame').src='index.html';draw();tab('form');status()})();
+</script></body></html>
