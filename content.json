@@ -125,5 +125,25 @@
    "ans": 0,
    "why": "$\\frac{h}{1.5}=\\frac{8}{2}$, so $h=6$ m."
   }
+ ],
+ "courses": [
+  {
+   "id": "myco1k90",
+   "grade": "9",
+   "subject": "Science",
+   "term": "3",
+   "week": "1",
+   "title": "DNA",
+   "text": "Learn Structure of DNA",
+   "image": "assets/1000070719.jpg",
+   "alt": "Imagine (Test)",
+   "file": "assets/DTC_Sorted-BoW-LE_Science-9-T3_W1-Source-Q3_W1-.pdf",
+   "pages": [
+    {
+     "title": "Welcome, to the DNA Structure! ",
+     "text": "What does a DNA stand for? "
+    }
+   ]
+  }
  ]
 }
